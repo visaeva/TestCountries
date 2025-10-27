@@ -1,0 +1,88 @@
+//
+//  ContentView.swift
+//  TestCountries
+//
+//  Created by Victoria Isaeva on 27.10.2025.
+//
+
+import SwiftUI
+
+struct CountriesListView: View {
+    @State private var searchText = ""
+    @StateObject private var viewModel = CountriesViewModel()
+    @State private var showingError = false
+    
+    var filteredCountries: [Country] {
+        let all = viewModel.countries
+        guard !searchText.isEmpty else { return all }
+        return all.filter {
+            $0.name.common.localizedCaseInsensitiveContains(searchText) ||
+            ($0.region ?? "").localizedCaseInsensitiveContains(searchText)
+        }
+    }
+    
+    var body: some View {
+        NavigationStack {
+            Group {
+                
+                if viewModel.isLoading {
+                    ProgressView("Loading...")
+                        .progressViewStyle(.circular)
+                        .scaleEffect(1.5)
+                } else {
+                    List(filteredCountries) { country in
+                        NavigationLink {
+                            CountryDetailView(country: country)
+                        } label: {
+                            HStack(spacing: 15) {
+                                Text(country.flag ?? "🏳️")
+                                    .font(.system(size: 40))
+                                
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(country.name.common)
+                                        .font(.headline)
+                                    
+                                    Text(country.region ?? "—")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(.vertical, 5)
+                        }
+                    }
+                    .navigationTitle("Countries")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .listStyle(.plain)
+                    .searchable(text: $searchText, prompt: "Search")
+                }
+            }
+        }
+        .task {
+            await loadCountries()
+        }
+        .environmentObject(viewModel)
+        .alert("Error", isPresented: $showingError) {
+            Button("OK") {
+                showingError = false
+            }
+            Button("Repeat") {
+                Task {
+                    await loadCountries()
+                }
+            }
+        } message: {
+            Text(viewModel.errorMessage ?? "Unknown error")
+        }
+    }
+    private func loadCountries() async {
+        await viewModel.fetchCountries()
+        if viewModel.errorMessage != nil {
+            showingError = true
+        }
+    }
+}
+
+#Preview {
+    CountriesListView()
+}
