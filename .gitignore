@@ -1,0 +1,39 @@
+# macOS system files
+.DS_Store
+
+# Xcode build files
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+/.build/
+Packages/
+Package.resolved
+
+# Carthage
+/Carthage/Build/
+
+# CocoaPods
+/Pods/
+
+# Archives & other artifacts
+*.ipa
+*.dSYM
+*.xcarchive
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# User data
+*.swp
+*.lock
+*.log
+
+
