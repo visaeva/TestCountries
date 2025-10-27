@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct CountriesListView: View {
     @State private var searchText = ""
@@ -35,9 +36,15 @@ struct CountriesListView: View {
                             CountryDetailView(country: country)
                         } label: {
                             HStack(spacing: 15) {
-                                Text(country.flag ?? "🏳️")
-                                    .font(.system(size: 40))
-                                
+                                if let png = country.flags.png, let url = URL(string: png) {
+                                    KFImage(url)
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 40, height: 30)
+                                } else {
+                                    Text("🏳️")
+                                        .font(.system(size: 40))
+                                }
                                 VStack(alignment: .leading, spacing: 5) {
                                     Text(country.name.common)
                                         .font(.headline)

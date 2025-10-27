@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MapKit
+import Kingfisher
 
 struct CountryDetailView: View {
     let country: Country
@@ -73,6 +74,7 @@ struct CountryDetailView: View {
                     }
                 }
                 .navigationTitle(display.name.common)
+                .navigationBarTitleDisplayMode(.inline)
             }
         }
         .task {
@@ -127,23 +129,12 @@ extension CountryDetailView {
     @ViewBuilder
     var flagView: some View {
         if let png = display.flags.png, let url = URL(string: png) {
-            AsyncImage(url: url) { phase in
-                switch phase {
-                case .empty:
-                    Color.clear.frame(height: 120)
-                case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 120)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                        .padding(.horizontal)
-                case .failure:
-                    Text("🏳️").font(.system(size: 100))
-                @unknown default:
-                    EmptyView()
-                }
-            }
+            KFImage(url)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 120)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .padding(.horizontal)
         } else {
             Text("🏳️").font(.system(size: 100))
         }

@@ -22,7 +22,7 @@ struct Country: Identifiable, Decodable {
         let symbol: String?
     }
     
-    var id = UUID()
+    let id = UUID()
     let name: Name
     let flags: Flags
     let flag: String?
