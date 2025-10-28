@@ -16,22 +16,22 @@ struct MainTabView: View {
         TabView {
             CountriesListView()
                 .tabItem {
-                    Label("Countries", systemImage: "globe")
+                    Label(ConstantsString.countries, systemImage: "globe")
                 }
                 .environmentObject(viewModel)
             
             FavoriteView()
                 .tabItem {
-                    Label("Favorites", systemImage: "heart.fill")
+                    Label(ConstantsString.favorites, systemImage: "heart.fill")
                 }
                 .environmentObject(viewModel)
             
             SettingsView(viewModel: settingsViewModel)
                 .tabItem {
-                    Label("Settings", systemImage: "settings")
+                    Label(ConstantsString.settings, systemImage: "gearshape.fill")
                 }
         }
-        .modelContainer(for: FavoriteCountry.self)
+       // .modelContainer(for: FavoriteCountry.self)
     }
 }
 

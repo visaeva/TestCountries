@@ -11,17 +11,22 @@ struct SettingsView: View {
     @ObservedObject var viewModel: SettingsViewModel
     
     var body: some View {
-        VStack {
-            Toggle("Dark mode", isOn: $viewModel.isDarkMode)
-                .padding()
-                .font(.system(size: 17))
-                .tint(.purple)
-                .onChange(of: viewModel.isDarkMode) { _, newValue in
-                    toggleTheme(newValue)
-                }
-            
+        NavigationStack {
+            VStack {
+                Toggle(ConstantsString.darkMode, isOn: $viewModel.isDarkMode)
+                    .padding()
+                    .font(.system(size: 17))
+                    .tint(.purple)
+                    .onChange(of: viewModel.isDarkMode) { _, newValue in
+                        toggleTheme(newValue)
+                    }
+                
+                
+                Spacer()
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(ConstantsString.settings)
         }
-        Spacer()
     }
     private func toggleTheme(_ isDarkMode: Bool) {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {

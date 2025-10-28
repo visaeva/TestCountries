@@ -27,7 +27,7 @@ struct CountriesListView: View {
             Group {
                 
                 if viewModel.isLoading {
-                    ProgressView("Loading...")
+                    ProgressView(ConstantsString.loading)
                         .progressViewStyle(.circular)
                         .scaleEffect(1.5)
                 } else {
@@ -58,10 +58,10 @@ struct CountriesListView: View {
                             .padding(.vertical, 5)
                         }
                     }
-                    .navigationTitle("Countries")
+                    .navigationTitle(ConstantsString.countries)
                     .navigationBarTitleDisplayMode(.inline)
                     .listStyle(.plain)
-                    .searchable(text: $searchText, prompt: "Search")
+                    .searchable(text: $searchText, prompt: ConstantsString.search)
                 }
             }
         }
@@ -69,17 +69,17 @@ struct CountriesListView: View {
             await loadCountries()
         }
         .environmentObject(viewModel)
-        .alert("Error", isPresented: $showingError) {
+        .alert(ConstantsString.error, isPresented: $showingError) {
             Button("OK") {
                 showingError = false
             }
-            Button("Repeat") {
+            Button(ConstantsString.repeatButton) {
                 Task {
                     await loadCountries()
                 }
             }
         } message: {
-            Text(viewModel.errorMessage ?? "Unknown error")
+            Text(viewModel.errorMessage ?? ConstantsString.unknownError)
         }
     }
     private func loadCountries() async {

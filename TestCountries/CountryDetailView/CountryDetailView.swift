@@ -30,7 +30,7 @@ struct CountryDetailView: View {
     var body: some View {
         Group {
             if viewModel.isLoading {
-                ProgressView("Loading...")
+                ProgressView(ConstantsString.loading)
                     .progressViewStyle(.circular)
                     .scaleEffect(1.5)
             } else {
@@ -42,7 +42,7 @@ struct CountryDetailView: View {
                             .padding(.top)
                         
                         VStack(alignment: .leading) {
-                            Text("Official name")
+                            Text(ConstantsString.officialName)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             Text(display.officialName)
@@ -54,11 +54,11 @@ struct CountryDetailView: View {
                         Divider()
                         
                         VStack(alignment: .leading, spacing: 8) {
-                            InfoRow(title: "Capital", value: display.capitalText)
-                            InfoRow(title: "Population", value: display.populationText)
-                            InfoRow(title: "Area", value: display.areaText)
-                            InfoRow(title: "Currency", value: display.currenciesText)
-                            InfoRow(title: "Region", value: display.region ?? "—")
+                            InfoRow(title: ConstantsString.capital, value: display.capitalText)
+                            InfoRow(title: ConstantsString.population, value: display.populationText)
+                            InfoRow(title: ConstantsString.population, value: display.areaText)
+                            InfoRow(title: ConstantsString.currency, value: display.currenciesText)
+                            InfoRow(title: ConstantsString.region, value: display.region ?? "—")
                         }
                         .padding(.horizontal)
                         
@@ -86,18 +86,18 @@ struct CountryDetailView: View {
         .task {
             await loadDetails()
         }
-        .alert("Error", isPresented: $showingError) {
+        .alert(ConstantsString.error, isPresented: $showingError) {
             Button("OK") {
                 showingError = false
             }
-            Button("Repeat") {
+            Button(ConstantsString.repeatButton) {
                 Task {
                     await loadDetails()
                     
                 }
             }
         } message: {
-            Text(viewModel.errorMessage ?? "Unknown error")
+            Text(viewModel.errorMessage ?? ConstantsString.unknownError)
         }
     }
     
@@ -142,7 +142,7 @@ extension CountryDetailView {
     
     var languageView: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text("Languages")
+            Text(ConstantsString.languages)
                 .font(.headline)
             Text(display.languagesText)
                 .foregroundColor(.secondary)
@@ -151,7 +151,7 @@ extension CountryDetailView {
     
     var timezoneView: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text("Time zones")
+            Text(ConstantsString.timeZones)
                 .font(.headline)
             ForEach(display.timezonesList, id: \.self) { tz in
                 Text(tz)
@@ -163,7 +163,7 @@ extension CountryDetailView {
     
     var locationView: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Location")
+            Text(ConstantsString.location)
                 .font(.headline)
                 .padding(.horizontal)
             
@@ -193,7 +193,7 @@ extension CountryDetailView {
             }) {
                 HStack {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    Text(isFavorite ? "In favourites" : "Add to favourites")
+                    Text(isFavorite ? ConstantsString.inFavorites : ConstantsString.addToFavorites)
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)
@@ -205,7 +205,7 @@ extension CountryDetailView {
             ShareLink(item: viewModel.createShareText(for: display)) {
                 HStack {
                     Image(systemName: "square.and.arrow.up")
-                    Text("Share")
+                    Text(ConstantsString.share)
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)

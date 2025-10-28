@@ -15,9 +15,9 @@ enum CountriesError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .networkError:
-            return "Network error. Check your connection and try again."
+            return ConstantsString.networkError
         case .unknown:
-            return "Unknown error. Please try again."
+            return ConstantsString.unknownErrorTryAgain
         }
     }
 }

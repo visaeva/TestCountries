@@ -68,12 +68,12 @@ struct FavoriteView: View {
                 .listRowSeparator(.hidden)
             }
             .listStyle(.plain)
-            .navigationTitle("Favorites")
+            .navigationTitle(ConstantsString.favorites)
             .navigationBarTitleDisplayMode(.inline)
             .overlay {
                 if favorites.isEmpty {
                     ContentUnavailableView(
-                        "There are no favourites",
+                        ConstantsString.noFavorites,
                         systemImage: "heart.slash"
                     )
                 }
