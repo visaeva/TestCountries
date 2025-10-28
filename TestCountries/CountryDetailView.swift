@@ -8,17 +8,23 @@
 import SwiftUI
 import MapKit
 import Kingfisher
+import SwiftData
 
 struct CountryDetailView: View {
     let country: Country
     @State private var display: Country
-    @State private var isFavorite = false
     @State private var showingError = false
     @EnvironmentObject var viewModel: CountriesViewModel
+    @Query private var favorites: [FavoriteCountry]
+    @Environment(\.modelContext) private var modelContext
     
     init(country: Country) {
         self.country = country
         _display = State(wrappedValue: country)
+    }
+    
+    private var isFavorite: Bool {
+        favorites.contains { $0.commonName == display.name.common }
     }
     
     var body: some View {
@@ -111,6 +117,17 @@ struct CountryDetailView: View {
         }
     }
     
+    private func toggleFavorite() {
+        let commonName = display.name.common
+        if let existing = favorites.first(where: { $0.commonName == commonName }) {
+            modelContext.delete(existing)
+        } else {
+            let newFav = FavoriteCountry(from: display)
+            modelContext.insert(newFav)
+        }
+        try? modelContext.save()
+    }
+    
     func createShareText() -> String {
              """
              \(display.name.common)
@@ -189,23 +206,30 @@ extension CountryDetailView {
     var buttonsView: some View {
         HStack(spacing: 15) {
             Button(action: {
-                isFavorite.toggle()
+                toggleFavorite()
             }) {
-                Label(isFavorite ? "In favourites" : "Add to favourites",
-                      systemImage: isFavorite ? "heart.fill" : "heart")
+                HStack {
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
+                    Text(isFavorite ? "In favourites" : "Add to favourites")
+                }
                 .frame(maxWidth: .infinity)
-                .padding()
+                .frame(height: 50)
+                .padding(.horizontal)
                 .background(isFavorite ? Color.red.opacity(0.1) : Color.gray.opacity(0.1))
                 .foregroundColor(isFavorite ? .red : .primary)
                 .cornerRadius(10)
             }
             ShareLink(item: createShareText()) {
-                Label("Share", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue.opacity(0.1))
-                    .foregroundColor(.blue)
-                    .cornerRadius(10)
+                HStack {
+                    Image(systemName: "square.and.arrow.up")
+                    Text("Share")
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .padding(.horizontal)
+                .background(Color.blue.opacity(0.1))
+                .foregroundColor(.blue)
+                .cornerRadius(10)
             }
         }
     }
@@ -228,6 +252,7 @@ extension CountryDetailView {
     NavigationStack {
         CountryDetailView(country: mock)
             .environmentObject(CountriesViewModel())
+            .modelContainer(for: FavoriteCountry.self)
     }
 }
 
