@@ -44,9 +44,15 @@ struct FavoriteView: View {
                             
                             Spacer()
                             
-                            Image(systemName: "heart.fill")
-                                .foregroundColor(.red)
-                                .font(.system(size: 18))
+                            Button(action: {
+                                modelContext.delete(fav)
+                                try? modelContext.save()
+                            }) {
+                                Image(systemName: "heart.fill")
+                                    .foregroundColor(.red)
+                                    .font(.system(size: 18))
+                            }
+                            .buttonStyle(.plain)
                         }
                         .padding(.vertical, 5)
                     }
