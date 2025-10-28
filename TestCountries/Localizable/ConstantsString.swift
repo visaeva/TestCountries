@@ -32,4 +32,5 @@ enum ConstantsString {
     static let networkError = NSLocalizedString("networkError", comment: "")
     static let unknownErrorTryAgain = NSLocalizedString("unknownErrorTryAgain", comment: "")
     static let loading = NSLocalizedString("loading", comment: "")
+    static let coordinates = NSLocalizedString("coordinates", comment: "")
 }

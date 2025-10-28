@@ -59,7 +59,7 @@ extension Country {
 }
 
 extension Double {
-    func formatCoord() -> String {
+    var formatCoord: String {
         String(format: "%.4f", self)
     }
 }

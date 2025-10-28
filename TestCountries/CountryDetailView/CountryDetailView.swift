@@ -168,7 +168,7 @@ extension CountryDetailView {
                 .padding(.horizontal)
             
             if let c = display.coords {
-                Text("Coordinates: \(String(describing: (c.latitude.formatCoord))), \(String(describing: (c.longitude.formatCoord)))")
+                Text("\(ConstantsString.coordinates): \(c.latitude.formatCoord), \(c.longitude.formatCoord)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal)

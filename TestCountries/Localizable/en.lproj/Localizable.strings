@@ -30,3 +30,4 @@
 "networkError" = "Network error. Check your connection and try again.";
 "unknownErrorTryAgain" = "Unknown error. Please try again.";
 "loading" = "Loading...";
+"coordinates" = "Coordinates";
