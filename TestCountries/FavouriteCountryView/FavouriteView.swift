@@ -17,7 +17,7 @@ struct FavoriteView: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(favorites) { fav in
+                ForEach(favorites, id: \.id) { fav in
                     NavigationLink {
                         CountryDetailView(country: makeBasicCountry(from: fav))
                     } label: {

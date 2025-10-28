@@ -27,6 +27,7 @@ class CountriesViewModel: ObservableObject {
     @Published var errorMessage: String?
     
     private var detailsCache: [String: Country] = [:]
+    private let networkService = NetworkService.shared
     
     @MainActor
     func fetchCountries() async {
@@ -41,21 +42,14 @@ class CountriesViewModel: ObservableObject {
         }
         
         do {
-            let (data, response) = try await URLSession.shared.data(from: url)
-            
-            guard let httpURLResponse = response as? HTTPURLResponse, httpURLResponse.statusCode == 200 else {
-                throw CountriesError.networkError
-            }
-            
-            let decoded = try JSONDecoder().decode([Country].self, from: data)
+            let decoded: [Country] = try await networkService.fetch(from: url)
             countries = decoded.sorted { $0.name.common < $1.name.common }
-            isLoading = false
         } catch {
             let countriesError: CountriesError = (error as? URLError) == nil ? .unknown(error) : .networkError
             errorMessage = countriesError.localizedDescription
             countries = []
-            isLoading = false
         }
+        isLoading = false
     }
     
     @MainActor
@@ -75,15 +69,9 @@ class CountriesViewModel: ObservableObject {
         }
         
         do {
-            let (data, response) = try await URLSession.shared.data(from: url)
-            guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-                throw CountriesError.networkError
-            }
-            
-            let decoded = try JSONDecoder().decode([Country].self, from: data)
+            let decoded : [Country] = try await networkService.fetch(from: url)
             if let full = decoded.first {
                 detailsCache[commonName] = full
-                errorMessage = nil
                 isLoading = false
                 return full
             } else {
