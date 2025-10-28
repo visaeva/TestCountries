@@ -10,6 +10,7 @@ import SwiftData
 
 struct MainTabView: View {
     @StateObject private var viewModel = CountriesViewModel()
+    @StateObject private var settingsViewModel = SettingsViewModel()
     
     var body: some View {
         TabView {
@@ -24,6 +25,11 @@ struct MainTabView: View {
                     Label("Favorites", systemImage: "heart.fill")
                 }
                 .environmentObject(viewModel)
+            
+            SettingsView(viewModel: settingsViewModel)
+                .tabItem {
+                    Label("Settings", systemImage: "settings")
+                }
         }
         .modelContainer(for: FavoriteCountry.self)
     }
