@@ -101,10 +101,6 @@ struct CountryDetailView: View {
         }
     }
     
-    private func formatCoord(_ v: Double) -> String {
-        String(format: "%.4f", v)
-    }
-    
     private func loadDetails() async {
         if display.population == nil || display.latlng == nil {
             let detailed = await viewModel.fetchCountryDetails(named: display.name.common)
@@ -126,19 +122,6 @@ struct CountryDetailView: View {
             modelContext.insert(newFav)
         }
         try? modelContext.save()
-    }
-    
-    func createShareText() -> String {
-             """
-             \(display.name.common)
-             
-             Official name: \(display.officialName)
-             Capital: \(display.capitalText)
-             Population: \(display.populationText)
-             Area: \(display.areaText)
-             Currency: \(display.currenciesText)
-             Region: \(display.region ?? "—")
-             """
     }
 }
 
@@ -185,7 +168,7 @@ extension CountryDetailView {
                 .padding(.horizontal)
             
             if let c = display.coords {
-                Text("Coordinates: \(formatCoord(c.latitude)), \(formatCoord(c.longitude))")
+                Text("Coordinates: \(String(describing: (c.latitude.formatCoord))), \(String(describing: (c.longitude.formatCoord)))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal)
@@ -219,7 +202,7 @@ extension CountryDetailView {
                 .foregroundColor(isFavorite ? .red : .primary)
                 .cornerRadius(10)
             }
-            ShareLink(item: createShareText()) {
+            ShareLink(item: viewModel.createShareText(for: display)) {
                 HStack {
                     Image(systemName: "square.and.arrow.up")
                     Text("Share")

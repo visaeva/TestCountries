@@ -57,3 +57,9 @@ extension Country {
         return formatter.string(from: NSNumber(value: number)) ?? "\(number)"
     }
 }
+
+extension Double {
+    func formatCoord() -> String {
+        String(format: "%.4f", self)
+    }
+}

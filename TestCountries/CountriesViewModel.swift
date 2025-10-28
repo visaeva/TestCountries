@@ -97,4 +97,17 @@ class CountriesViewModel: ObservableObject {
             return nil
         }
     }
+    
+    func createShareText(for country: Country) -> String {
+             """
+             \(country.name.common)
+             
+             Official name: \(country.officialName)
+             Capital: \(country.capitalText)
+             Population: \(country.populationText)
+             Area: \(country.areaText)
+             Currency: \(country.currenciesText)
+             Region: \(country.region ?? "—")
+             """
+    }
 }
