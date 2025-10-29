@@ -6,33 +6,130 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4C44188A2EB2272700A1AB82 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C4418892EB2272700A1AB82 /* WidgetKit.framework */; };
+		4C44188C2EB2272700A1AB82 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C44188B2EB2272700A1AB82 /* SwiftUI.framework */; };
+		4C44189D2EB2272800A1AB82 /* FavoritesCountriesWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4C4418872EB2272700A1AB82 /* FavoritesCountriesWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4CB4A3542EAFEEE400C97CFF /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 4CB4A3532EAFEEE400C97CFF /* Kingfisher */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4C44189B2EB2272800A1AB82 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4CB4A3172EAF9F0000C97CFF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C4418862EB2272700A1AB82;
+			remoteInfo = FavoritesCountriesWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4C44189E2EB2272800A1AB82 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4C44189D2EB2272800A1AB82 /* FavoritesCountriesWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		4C4418872EB2272700A1AB82 /* FavoritesCountriesWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FavoritesCountriesWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C4418892EB2272700A1AB82 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		4C44188B2EB2272700A1AB82 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		4C4418A42EB22EA600A1AB82 /* FavoritesCountriesWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FavoritesCountriesWidgetExtension.entitlements; sourceTree = "<group>"; };
 		4CB4A31F2EAF9F0000C97CFF /* TestCountries.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestCountries.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4C4418A22EB2272800A1AB82 /* Exceptions for "FavoritesCountriesWidget" folder in "FavoritesCountriesWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4C4418862EB2272700A1AB82 /* FavoritesCountriesWidgetExtension */;
+		};
+		4C4418A82EB22F0000A1AB82 /* Exceptions for "TestCountries" folder in "FavoritesCountriesWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CachedCountries.swift,
+				CountryView/Country.swift,
+				FavouriteCountryView/FavoriteCountry.swift,
+				WidgetExtension/SharedModelContainer.swift,
+				WidgetExtension/WidgetData.swift,
+			);
+			target = 4C4418862EB2272700A1AB82 /* FavoritesCountriesWidgetExtension */;
+		};
+		4CB4A36E2EB0CFF000C97CFF /* Exceptions for "TestCountries" folder in "TestCountries" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4CB4A31E2EAF9F0000C97CFF /* TestCountries */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		4C44188D2EB2272700A1AB82 /* FavoritesCountriesWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4C4418A22EB2272800A1AB82 /* Exceptions for "FavoritesCountriesWidget" folder in "FavoritesCountriesWidgetExtension" target */,
+			);
+			path = FavoritesCountriesWidget;
+			sourceTree = "<group>";
+		};
 		4CB4A3212EAF9F0000C97CFF /* TestCountries */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4CB4A36E2EB0CFF000C97CFF /* Exceptions for "TestCountries" folder in "TestCountries" target */,
+				4C4418A82EB22F0000A1AB82 /* Exceptions for "TestCountries" folder in "FavoritesCountriesWidgetExtension" target */,
+			);
 			path = TestCountries;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		4C4418842EB2272700A1AB82 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C44188C2EB2272700A1AB82 /* SwiftUI.framework in Frameworks */,
+				4C44188A2EB2272700A1AB82 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4CB4A31C2EAF9F0000C97CFF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4CB4A3542EAFEEE400C97CFF /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4C4418882EB2272700A1AB82 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4C4418892EB2272700A1AB82 /* WidgetKit.framework */,
+				4C44188B2EB2272700A1AB82 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		4CB4A3162EAF9F0000C97CFF = {
 			isa = PBXGroup;
 			children = (
+				4C4418A42EB22EA600A1AB82 /* FavoritesCountriesWidgetExtension.entitlements */,
 				4CB4A3212EAF9F0000C97CFF /* TestCountries */,
+				4C44188D2EB2272700A1AB82 /* FavoritesCountriesWidget */,
+				4C4418882EB2272700A1AB82 /* Frameworks */,
 				4CB4A3202EAF9F0000C97CFF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +138,7 @@
 			isa = PBXGroup;
 			children = (
 				4CB4A31F2EAF9F0000C97CFF /* TestCountries.app */,
+				4C4418872EB2272700A1AB82 /* FavoritesCountriesWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +146,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		4C4418862EB2272700A1AB82 /* FavoritesCountriesWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C4418A12EB2272800A1AB82 /* Build configuration list for PBXNativeTarget "FavoritesCountriesWidgetExtension" */;
+			buildPhases = (
+				4C4418832EB2272700A1AB82 /* Sources */,
+				4C4418842EB2272700A1AB82 /* Frameworks */,
+				4C4418852EB2272700A1AB82 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4C44188D2EB2272700A1AB82 /* FavoritesCountriesWidget */,
+			);
+			name = FavoritesCountriesWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = FavoritesCountriesWidgetExtension;
+			productReference = 4C4418872EB2272700A1AB82 /* FavoritesCountriesWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		4CB4A31E2EAF9F0000C97CFF /* TestCountries */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4CB4A32A2EAF9F0100C97CFF /* Build configuration list for PBXNativeTarget "TestCountries" */;
@@ -55,16 +175,19 @@
 				4CB4A31B2EAF9F0000C97CFF /* Sources */,
 				4CB4A31C2EAF9F0000C97CFF /* Frameworks */,
 				4CB4A31D2EAF9F0000C97CFF /* Resources */,
+				4C44189E2EB2272800A1AB82 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4C44189C2EB2272800A1AB82 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4CB4A3212EAF9F0000C97CFF /* TestCountries */,
 			);
 			name = TestCountries;
 			packageProductDependencies = (
+				4CB4A3532EAFEEE400C97CFF /* Kingfisher */,
 			);
 			productName = TestCountries;
 			productReference = 4CB4A31F2EAF9F0000C97CFF /* TestCountries.app */;
@@ -80,6 +203,9 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					4C4418862EB2272700A1AB82 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
 					4CB4A31E2EAF9F0000C97CFF = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
@@ -91,20 +217,32 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = 4CB4A3162EAF9F0000C97CFF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4CB4A3522EAFEEE400C97CFF /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4CB4A3202EAF9F0000C97CFF /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				4CB4A31E2EAF9F0000C97CFF /* TestCountries */,
+				4C4418862EB2272700A1AB82 /* FavoritesCountriesWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4C4418852EB2272700A1AB82 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4CB4A31D2EAF9F0000C97CFF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +253,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		4C4418832EB2272700A1AB82 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4CB4A31B2EAF9F0000C97CFF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,12 +269,85 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		4C44189C2EB2272800A1AB82 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4C4418862EB2272700A1AB82 /* FavoritesCountriesWidgetExtension */;
+			targetProxy = 4C44189B2EB2272800A1AB82 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		4C44189F2EB2272800A1AB82 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = FavoritesCountriesWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H2AXHRTMVM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FavoritesCountriesWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FavoritesCountriesWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.visaeva.TestCountries.FavoritesCountriesWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4C4418A02EB2272800A1AB82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = FavoritesCountriesWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H2AXHRTMVM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FavoritesCountriesWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FavoritesCountriesWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.visaeva.TestCountries.FavoritesCountriesWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		4CB4A3282EAF9F0100C97CFF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -194,6 +412,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -251,17 +470,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TestCountries/TestCountries.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H2AXHRTMVM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TestCountries/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -288,17 +509,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TestCountries/TestCountries.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H2AXHRTMVM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TestCountries/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -323,6 +546,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4C4418A12EB2272800A1AB82 /* Build configuration list for PBXNativeTarget "FavoritesCountriesWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C44189F2EB2272800A1AB82 /* Debug */,
+				4C4418A02EB2272800A1AB82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		4CB4A31A2EAF9F0000C97CFF /* Build configuration list for PBXProject "TestCountries" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -342,6 +574,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4CB4A3522EAFEEE400C97CFF /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4CB4A3532EAFEEE400C97CFF /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4CB4A3522EAFEEE400C97CFF /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4CB4A3172EAF9F0000C97CFF /* Project object */;
 }

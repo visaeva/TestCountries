@@ -1,0 +1,33 @@
+/*
+ Localizable(Russian).strings
+ TestCountries
+ 
+ Created by Victoria Isaeva on 28.10.2025.
+ 
+ */
+
+"countries" = "Страны";
+"favorites" = "Избранные";
+"noFavorites" = "Нет избранных";
+"settings" = "Настройки";
+"dark mode" = "Темная тема";
+"search" = "Поиск";
+"repeat" = "Повторить";
+"error" = "Ошибка";
+"officialName" = "Официальное название";
+"capital" = "Столица";
+"population" = "Население";
+"area" = "Площадь";
+"currency" = "Валюта";
+"region" = "Регион";
+"inFavorites" = "В избранном";
+"addToFavorites" = "Добавить в избранное";
+"share" = "Поделиться";
+"location" = "Местоположение";
+"languages" = "Языки";
+"timeZones" = "Временные зоны";
+"unknownError" = "Неизвестная ошибка";
+"networkError" = "Ошибка сети. Проверьте подключение";
+"unknownErrorTryAgain" = "Неизвестная ошибка. Подалуйста, попробуйте еще раз";
+"loading" = "Загрузка...";
+"coordinates" = "Координаты";
