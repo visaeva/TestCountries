@@ -17,7 +17,7 @@ struct Country: Identifiable, Decodable {
         let svg: String?;
         let alt: String?
     }
-    struct Currency: Decodable {
+    struct Currency: Decodable, Encodable {
         let name: String?;
         let symbol: String?
     }
@@ -35,5 +35,22 @@ struct Country: Identifiable, Decodable {
     let languages: [String: String]?
     let timezones: [String]?
     let latlng: [Double]?
+    
+    init(name: Name, flags: Flags, flag: String?, region: String?,
+         capital: [String]? = nil, population: Int? = nil, area: Double? = nil,
+         currencies: [String: Currency]? = nil, languages: [String: String]? = nil,
+         timezones: [String]? = nil, latlng: [Double]? = nil) {
+        self.name = name
+        self.flags = flags
+        self.flag = flag
+        self.region = region
+        self.capital = capital
+        self.population = population
+        self.area = area
+        self.currencies = currencies
+        self.languages = languages
+        self.timezones = timezones
+        self.latlng = latlng
+    }
 }
 

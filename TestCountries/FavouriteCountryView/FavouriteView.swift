@@ -81,6 +81,7 @@ struct FavoriteView: View {
         }
     }
     
+    // MARK: - Private methods
     private func makeBasicCountry(from fav: FavoriteCountry) -> Country {
         Country(
             name: Country.Name(common: fav.commonName, official: fav.officialName),

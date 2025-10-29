@@ -100,7 +100,7 @@ struct CountryDetailView: View {
             Text(viewModel.errorMessage ?? ConstantsString.unknownError)
         }
     }
-    
+    // MARK: - Private methods
     private func loadDetails() async {
         if display.population == nil || display.latlng == nil {
             let detailed = await viewModel.fetchCountryDetails(named: display.name.common)
@@ -125,6 +125,7 @@ struct CountryDetailView: View {
     }
 }
 
+// MARK: - Extension
 extension CountryDetailView {
     @ViewBuilder
     var flagView: some View {
@@ -239,6 +240,7 @@ extension CountryDetailView {
     }
 }
 
+// MARK: - Info Row
 struct InfoRow: View {
     let title: String
     let value: String

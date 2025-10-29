@@ -28,6 +28,7 @@ struct SettingsView: View {
             .navigationTitle(ConstantsString.settings)
         }
     }
+    
     private func toggleTheme(_ isDarkMode: Bool) {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
             if let window = windowScene.windows.first {

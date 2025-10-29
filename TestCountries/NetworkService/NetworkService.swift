@@ -14,8 +14,9 @@ enum NetworkMethods {
 protocol INetworkService {
     func fetch<T: Decodable>(from url: URL) async throws -> T
 }
-final class NetworkService {
-    static let shared = NetworkService()
+
+final class NetworkService: INetworkService {
+    static let shared: INetworkService = NetworkService()
     
     private let session: URLSession
     

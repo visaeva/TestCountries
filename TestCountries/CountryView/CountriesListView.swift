@@ -7,11 +7,13 @@
 
 import SwiftUI
 import Kingfisher
+import SwiftData
 
 struct CountriesListView: View {
     @State private var searchText = ""
     @StateObject private var viewModel = CountriesViewModel()
     @State private var showingError = false
+    @Environment(\.modelContext) private var modelContext
     
     var filteredCountries: [Country] {
         let all = viewModel.countries
@@ -31,7 +33,7 @@ struct CountriesListView: View {
                         .progressViewStyle(.circular)
                         .scaleEffect(1.5)
                 } else {
-                    List(filteredCountries) { country in
+                    List(filteredCountries, id: \.id) { country in
                         NavigationLink {
                             CountryDetailView(country: country)
                         } label: {
@@ -66,12 +68,14 @@ struct CountriesListView: View {
             }
         }
         .task {
+            viewModel.setModelContext(modelContext)
             await loadCountries()
         }
         .environmentObject(viewModel)
         .alert(ConstantsString.error, isPresented: $showingError) {
             Button("OK") {
                 showingError = false
+                viewModel.errorMessage = nil
             }
             Button(ConstantsString.repeatButton) {
                 Task {
@@ -81,12 +85,15 @@ struct CountriesListView: View {
         } message: {
             Text(viewModel.errorMessage ?? ConstantsString.unknownError)
         }
+        .onChange(of: viewModel.errorMessage) { oldValue, newValue in
+            if newValue != nil {
+                showingError = true
+            }
+        }
     }
+    // MARK: - Private methods
     private func loadCountries() async {
         await viewModel.fetchCountries()
-        if viewModel.errorMessage != nil {
-            showingError = true
-        }
     }
 }
 

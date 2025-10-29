@@ -31,7 +31,6 @@ struct MainTabView: View {
                     Label(ConstantsString.settings, systemImage: "gearshape.fill")
                 }
         }
-       // .modelContainer(for: FavoriteCountry.self)
     }
 }
 
