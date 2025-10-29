@@ -16,7 +16,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4C44178B2EB218DA00A1AB82"
+               BlueprintIdentifier = "4C4418862EB2272700A1AB82"
                BuildableName = "FavoritesCountriesWidgetExtension.appex"
                BlueprintName = "FavoritesCountriesWidgetExtension"
                ReferencedContainer = "container:TestCountries.xcodeproj">
