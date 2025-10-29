@@ -9,6 +9,7 @@ import SwiftUI
 import MapKit
 import Kingfisher
 import SwiftData
+import WidgetKit
 
 struct CountryDetailView: View {
     let country: Country
@@ -117,9 +118,11 @@ struct CountryDetailView: View {
         let commonName = display.name.common
         if let existing = favorites.first(where: { $0.commonName == commonName }) {
             modelContext.delete(existing)
+            WidgetCenter.shared.reloadAllTimelines()
         } else {
             let newFav = FavoriteCountry(from: display)
             modelContext.insert(newFav)
+            WidgetCenter.shared.reloadAllTimelines()
         }
         try? modelContext.save()
     }

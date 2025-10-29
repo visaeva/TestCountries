@@ -15,7 +15,11 @@ struct TestCountriesApp: App {
             FavoriteCountry.self,
             CachedCountry.self
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            groupContainer: .identifier("group.ru.visaeva.TestCountries")
+        )
         
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])

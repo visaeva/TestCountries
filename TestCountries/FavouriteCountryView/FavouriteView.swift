@@ -8,6 +8,7 @@
 import SwiftUI
 import Kingfisher
 import SwiftData
+import WidgetKit
 
 struct FavoriteView: View {
     @EnvironmentObject var viewModel: CountriesViewModel
@@ -47,6 +48,7 @@ struct FavoriteView: View {
                             Button(action: {
                                 modelContext.delete(fav)
                                 try? modelContext.save()
+                                WidgetCenter.shared.reloadAllTimelines()
                             }) {
                                 Image(systemName: "heart.fill")
                                     .foregroundColor(.red)
@@ -60,6 +62,7 @@ struct FavoriteView: View {
                         Button(role: .destructive) {
                             modelContext.delete(fav)
                             try? modelContext.save()
+                            WidgetCenter.shared.reloadAllTimelines()
                         } label: {
                             Label("Remove", systemImage: "heart.slash")
                         }
